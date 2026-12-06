@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Urban Company — R90 AI Discovery Engine",
-  description: "AI-powered consumer retention discovery engine for Urban Company R90.",
-};
+export const metadata: Metadata = { title: "R90 Discovery Engine", description: "Why Urban Company customers do or don't rebook, from public posts." };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body className="bg-slate-50 text-slate-900 antialiased">{children}</body>
-    </html>
-  );
+  return (<html lang="en"><body>{children}</body></html>);
 }

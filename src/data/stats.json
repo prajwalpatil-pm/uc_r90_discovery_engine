@@ -1,0 +1,953 @@
+{
+ "n_relevant": 1082,
+ "sources": [
+  {
+   "source": "appstore",
+   "kind": "brand",
+   "rows_kept": "494",
+   "to_classify": "398",
+   "short_not_classified": "96"
+  },
+  {
+   "source": "playstore",
+   "kind": "brand",
+   "rows_kept": "415",
+   "to_classify": "250",
+   "short_not_classified": "165"
+  },
+  {
+   "source": "reddit",
+   "kind": "brand",
+   "rows_kept": "1293",
+   "to_classify": "1162",
+   "short_not_classified": "131"
+  }
+ ],
+ "opportunities": [
+  {
+   "barrier": "no_show_or_delay",
+   "n_items": "152",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "14.0",
+   "ci_low": "12.1",
+   "ci_high": "16.2",
+   "n_among_no_rebook": "30",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "24.6",
+   "n_sources": "3",
+   "flag": ""
+  },
+  {
+   "barrier": "quality",
+   "n_items": "138",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "12.8",
+   "ci_low": "10.9",
+   "ci_high": "14.9",
+   "n_among_no_rebook": "33",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "27.0",
+   "n_sources": "3",
+   "flag": ""
+  },
+  {
+   "barrier": "price",
+   "n_items": "134",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "12.4",
+   "ci_low": "10.6",
+   "ci_high": "14.5",
+   "n_among_no_rebook": "17",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "13.9",
+   "n_sources": "3",
+   "flag": ""
+  },
+  {
+   "barrier": "support_or_refund",
+   "n_items": "108",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "10.0",
+   "ci_low": "8.3",
+   "ci_high": "11.9",
+   "n_among_no_rebook": "22",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "18.0",
+   "n_sources": "3",
+   "flag": ""
+  },
+  {
+   "barrier": "trust_or_safety",
+   "n_items": "78",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "7.2",
+   "ci_low": "5.8",
+   "ci_high": "8.9",
+   "n_among_no_rebook": "9",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "7.4",
+   "n_sources": "3",
+   "flag": ""
+  },
+  {
+   "barrier": "app_hassle",
+   "n_items": "54",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "5.0",
+   "ci_low": "3.8",
+   "ci_high": "6.5",
+   "n_among_no_rebook": "4",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "3.3",
+   "n_sources": "3",
+   "flag": ""
+  },
+  {
+   "barrier": "provider_changes",
+   "n_items": "8",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "0.7",
+   "ci_low": "0.4",
+   "ci_high": "1.5",
+   "n_among_no_rebook": "0",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "0.0",
+   "n_sources": "3",
+   "flag": "low n"
+  },
+  {
+   "barrier": "took_offline",
+   "n_items": "7",
+   "n_relevant": "1082",
+   "share_of_relevant_pct": "0.6",
+   "ci_low": "0.3",
+   "ci_high": "1.3",
+   "n_among_no_rebook": "2",
+   "n_no_rebook": "122",
+   "share_of_no_rebook_pct": "1.6",
+   "n_sources": "1",
+   "flag": "low n"
+  }
+ ],
+ "rebook": [
+  {
+   "measure": "rebook_platform=yes",
+   "n_hit": "96",
+   "n_base": "1082",
+   "share_pct": "8.9",
+   "ci_low": "7.3",
+   "ci_high": "10.7",
+   "flag": ""
+  },
+  {
+   "measure": "rebook_platform=intends",
+   "n_hit": "19",
+   "n_base": "1082",
+   "share_pct": "1.8",
+   "ci_low": "1.1",
+   "ci_high": "2.7",
+   "flag": ""
+  },
+  {
+   "measure": "rebook_platform=no",
+   "n_hit": "122",
+   "n_base": "1082",
+   "share_pct": "11.3",
+   "ci_low": "9.5",
+   "ci_high": "13.3",
+   "flag": ""
+  },
+  {
+   "measure": "same_pro_offline=yes (lower bound)",
+   "n_hit": "5",
+   "n_base": "1082",
+   "share_pct": "0.5",
+   "ci_low": "0.2",
+   "ci_high": "1.1",
+   "flag": ""
+  },
+  {
+   "measure": "off_app_alternative given (lower bound)",
+   "n_hit": "148",
+   "n_base": "1082",
+   "share_pct": "13.7",
+   "ci_low": "11.8",
+   "ci_high": "15.9",
+   "flag": ""
+  },
+  {
+   "measure": "among rebook=no: off_app_alternative given",
+   "n_hit": "42",
+   "n_base": "122",
+   "share_pct": "34.4",
+   "ci_low": "26.6",
+   "ci_high": "43.2",
+   "flag": ""
+  }
+ ],
+ "play_vs_published": [
+  {
+   "stars": "1",
+   "published_pct": "2.8",
+   "our_sample_pct": "37.6"
+  },
+  {
+   "stars": "2",
+   "published_pct": "0.4",
+   "our_sample_pct": "3.9"
+  },
+  {
+   "stars": "3",
+   "published_pct": "1.1",
+   "our_sample_pct": "5.3"
+  },
+  {
+   "stars": "4",
+   "published_pct": "9.3",
+   "our_sample_pct": "5.3"
+  },
+  {
+   "stars": "5",
+   "published_pct": "86.3",
+   "our_sample_pct": "48.0"
+  }
+ ],
+ "play_reweighted": [
+  {
+   "barrier": "no_show_or_delay",
+   "n_rows": "40",
+   "share_of_all_play_reviews_unweighted_pct": "9.6",
+   "share_reweighted_to_published_stars_pct": "1.6"
+  },
+  {
+   "barrier": "support_or_refund",
+   "n_rows": "39",
+   "share_of_all_play_reviews_unweighted_pct": "9.4",
+   "share_reweighted_to_published_stars_pct": "1.6"
+  },
+  {
+   "barrier": "price",
+   "n_rows": "35",
+   "share_of_all_play_reviews_unweighted_pct": "8.4",
+   "share_reweighted_to_published_stars_pct": "2.4"
+  },
+  {
+   "barrier": "quality",
+   "n_rows": "31",
+   "share_of_all_play_reviews_unweighted_pct": "7.5",
+   "share_reweighted_to_published_stars_pct": "1.9"
+  },
+  {
+   "barrier": "app_hassle",
+   "n_rows": "15",
+   "share_of_all_play_reviews_unweighted_pct": "3.6",
+   "share_reweighted_to_published_stars_pct": "1.1"
+  },
+  {
+   "barrier": "trust_or_safety",
+   "n_rows": "7",
+   "share_of_all_play_reviews_unweighted_pct": "1.7",
+   "share_reweighted_to_published_stars_pct": "0.2"
+  },
+  {
+   "barrier": "provider_changes",
+   "n_rows": "2",
+   "share_of_all_play_reviews_unweighted_pct": "0.5",
+   "share_reweighted_to_published_stars_pct": "0.8"
+  },
+  {
+   "barrier": "took_offline",
+   "n_rows": "0",
+   "share_of_all_play_reviews_unweighted_pct": "0.0",
+   "share_reweighted_to_published_stars_pct": "0.0"
+  }
+ ],
+ "barriers_by_trigger": [
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "no_show_or_delay",
+   "n_hit": "128",
+   "n_base": "585",
+   "share_pct": "21.9",
+   "ci_low": "18.7",
+   "ci_high": "25.4",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "quality",
+   "n_hit": "109",
+   "n_base": "585",
+   "share_pct": "18.6",
+   "ci_low": "15.7",
+   "ci_high": "22.0",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "support_or_refund",
+   "n_hit": "102",
+   "n_base": "585",
+   "share_pct": "17.4",
+   "ci_low": "14.6",
+   "ci_high": "20.7",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "trust_or_safety",
+   "n_hit": "73",
+   "n_base": "585",
+   "share_pct": "12.5",
+   "ci_low": "10.0",
+   "ci_high": "15.4",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "price",
+   "n_hit": "64",
+   "n_base": "585",
+   "share_pct": "10.9",
+   "ci_low": "8.7",
+   "ci_high": "13.7",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "none",
+   "n_hit": "41",
+   "n_base": "585",
+   "share_pct": "7.0",
+   "ci_low": "5.2",
+   "ci_high": "9.4",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "app_hassle",
+   "n_hit": "36",
+   "n_base": "585",
+   "share_pct": "6.2",
+   "ci_low": "4.5",
+   "ci_high": "8.4",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "unclear",
+   "n_hit": "25",
+   "n_base": "585",
+   "share_pct": "4.3",
+   "ci_low": "2.9",
+   "ci_high": "6.2",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "provider_changes",
+   "n_hit": "5",
+   "n_base": "585",
+   "share_pct": "0.9",
+   "ci_low": "0.4",
+   "ci_high": "2.0",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "incident",
+   "barrier": "took_offline",
+   "n_hit": "2",
+   "n_base": "585",
+   "share_pct": "0.3",
+   "ci_low": "0.1",
+   "ci_high": "1.2",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "none",
+   "n_hit": "134",
+   "n_base": "210",
+   "share_pct": "63.8",
+   "ci_low": "57.1",
+   "ci_high": "70.0",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "price",
+   "n_hit": "33",
+   "n_base": "210",
+   "share_pct": "15.7",
+   "ci_low": "11.4",
+   "ci_high": "21.2",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "quality",
+   "n_hit": "10",
+   "n_base": "210",
+   "share_pct": "4.8",
+   "ci_low": "2.6",
+   "ci_high": "8.5",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "no_show_or_delay",
+   "n_hit": "10",
+   "n_base": "210",
+   "share_pct": "4.8",
+   "ci_low": "2.6",
+   "ci_high": "8.5",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "unclear",
+   "n_hit": "7",
+   "n_base": "210",
+   "share_pct": "3.3",
+   "ci_low": "1.6",
+   "ci_high": "6.7",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "app_hassle",
+   "n_hit": "7",
+   "n_base": "210",
+   "share_pct": "3.3",
+   "ci_low": "1.6",
+   "ci_high": "6.7",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "took_offline",
+   "n_hit": "4",
+   "n_base": "210",
+   "share_pct": "1.9",
+   "ci_low": "0.7",
+   "ci_high": "4.8",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "provider_changes",
+   "n_hit": "2",
+   "n_base": "210",
+   "share_pct": "1.0",
+   "ci_low": "0.3",
+   "ci_high": "3.4",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "trust_or_safety",
+   "n_hit": "2",
+   "n_base": "210",
+   "share_pct": "1.0",
+   "ci_low": "0.3",
+   "ci_high": "3.4",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "routine",
+   "barrier": "support_or_refund",
+   "n_hit": "1",
+   "n_base": "210",
+   "share_pct": "0.5",
+   "ci_low": "0.1",
+   "ci_high": "2.6",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "none",
+   "n_hit": "163",
+   "n_base": "287",
+   "share_pct": "56.8",
+   "ci_low": "51.0",
+   "ci_high": "62.4",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "price",
+   "n_hit": "37",
+   "n_base": "287",
+   "share_pct": "12.9",
+   "ci_low": "9.5",
+   "ci_high": "17.3",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "unclear",
+   "n_hit": "33",
+   "n_base": "287",
+   "share_pct": "11.5",
+   "ci_low": "8.3",
+   "ci_high": "15.7",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "quality",
+   "n_hit": "19",
+   "n_base": "287",
+   "share_pct": "6.6",
+   "ci_low": "4.3",
+   "ci_high": "10.1",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "no_show_or_delay",
+   "n_hit": "14",
+   "n_base": "287",
+   "share_pct": "4.9",
+   "ci_low": "2.9",
+   "ci_high": "8.0",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "app_hassle",
+   "n_hit": "11",
+   "n_base": "287",
+   "share_pct": "3.8",
+   "ci_low": "2.2",
+   "ci_high": "6.7",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "support_or_refund",
+   "n_hit": "5",
+   "n_base": "287",
+   "share_pct": "1.7",
+   "ci_low": "0.7",
+   "ci_high": "4.0",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "trust_or_safety",
+   "n_hit": "3",
+   "n_base": "287",
+   "share_pct": "1.0",
+   "ci_low": "0.4",
+   "ci_high": "3.0",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "took_offline",
+   "n_hit": "1",
+   "n_base": "287",
+   "share_pct": "0.3",
+   "ci_low": "0.1",
+   "ci_high": "1.9",
+   "flag": ""
+  },
+  {
+   "split": "trigger_event",
+   "group": "unclear",
+   "barrier": "provider_changes",
+   "n_hit": "1",
+   "n_base": "287",
+   "share_pct": "0.3",
+   "ci_low": "0.1",
+   "ci_high": "1.9",
+   "flag": ""
+  }
+ ],
+ "by_category": {
+  "cleaning": {
+   "n_stated": 137,
+   "top": [
+    [
+     "no_show_or_delay",
+     40,
+     29.2
+    ],
+    [
+     "quality",
+     30,
+     21.9
+    ],
+    [
+     "price",
+     27,
+     19.7
+    ],
+    [
+     "trust_or_safety",
+     14,
+     10.2
+    ]
+   ]
+  },
+  "ac_appliance": {
+   "n_stated": 127,
+   "top": [
+    [
+     "quality",
+     35,
+     27.6
+    ],
+    [
+     "support_or_refund",
+     30,
+     23.6
+    ],
+    [
+     "trust_or_safety",
+     26,
+     20.5
+    ],
+    [
+     "no_show_or_delay",
+     16,
+     12.6
+    ]
+   ]
+  },
+  "salon_beauty": {
+   "n_stated": 35,
+   "top": [
+    [
+     "quality",
+     12,
+     34.3
+    ],
+    [
+     "price",
+     7,
+     20.0
+    ],
+    [
+     "trust_or_safety",
+     7,
+     20.0
+    ],
+    [
+     "no_show_or_delay",
+     6,
+     17.1
+    ]
+   ]
+  },
+  "pest_control": {
+   "n_stated": 14,
+   "top": [
+    [
+     "quality",
+     10,
+     71.4
+    ],
+    [
+     "no_show_or_delay",
+     2,
+     14.3
+    ],
+    [
+     "trust_or_safety",
+     1,
+     7.1
+    ],
+    [
+     "price",
+     1,
+     7.1
+    ]
+   ]
+  },
+  "other": {
+   "n_stated": 68,
+   "top": [
+    [
+     "no_show_or_delay",
+     21,
+     30.9
+    ],
+    [
+     "quality",
+     16,
+     23.5
+    ],
+    [
+     "support_or_refund",
+     10,
+     14.7
+    ],
+    [
+     "trust_or_safety",
+     9,
+     13.2
+    ]
+   ]
+  }
+ },
+ "top_unmet": [
+  [
+   "human customer care",
+   5
+  ],
+  [
+   "human customer support",
+   5
+  ],
+  [
+   "fair cancellation policy",
+   3
+  ],
+  [
+   "human support instead of ai",
+   3
+  ],
+  [
+   "fair handling of professional retaliation",
+   2
+  ],
+  [
+   "transparent pricing",
+   2
+  ],
+  [
+   "reachable customer support",
+   2
+  ],
+  [
+   "reachable customer care",
+   2
+  ],
+  [
+   "human support agent",
+   2
+  ],
+  [
+   "slot availability after buying package",
+   2
+  ],
+  [
+   "timely technician visit",
+   2
+  ],
+  [
+   "advance notice of cancellations",
+   2
+  ]
+ ],
+ "examples": {
+  "no_show_or_delay": [
+   {
+    "id": "ios:14708507812",
+    "source": "appstore",
+    "quote": "2 different cleaning teams have visited on two different dates both denied job"
+   },
+   {
+    "id": "ios:14788906034",
+    "source": "appstore",
+    "quote": "The money they got in advance and professional did not came"
+   },
+   {
+    "id": "gp:8b35926d-de89-4f95-9561-8ff52ce1f240",
+    "source": "playstore",
+    "quote": "But very difficult to get the appointments"
+   }
+  ],
+  "quality": [
+   {
+    "id": "ios:14827454051",
+    "source": "appstore",
+    "quote": "Some time you are not sending trained maid."
+   },
+   {
+    "id": "gp:244cde75-5701-474e-af2c-0ecdf5748ed2",
+    "source": "playstore",
+    "quote": "I booked bed bugs 3800 nothing waste of money"
+   },
+   {
+    "id": "ios:14688865362",
+    "source": "appstore",
+    "quote": "It used to be really good, but service now deteriorated."
+   }
+  ],
+  "price": [
+   {
+    "id": "rd:1rarnq4",
+    "source": "reddit",
+    "quote": "Today an Urban Company technician came for installation and quoted me ₹7,750 total."
+   },
+   {
+    "id": "rd:1vjl4tn",
+    "source": "reddit",
+    "quote": "Urban Company Professional Charged Me Extra and Failed to Return for the Promised Recheck."
+   },
+   {
+    "id": "gp:a75a39b9-8a6c-4fc6-987b-4bdf3a26283a",
+    "source": "playstore",
+    "quote": "charging 250 for 10 minutes of leg massage and head massage but was not even worth rs 50"
+   }
+  ],
+  "support_or_refund": [
+   {
+    "id": "ios:14792641977",
+    "source": "appstore",
+    "quote": "The escalation to the human support is not entertained."
+   },
+   {
+    "id": "ios:14756309264",
+    "source": "appstore",
+    "quote": "Mere acc se paisa cut gya sab number band hai"
+   },
+   {
+    "id": "gp:1f52c23b-8080-4417-9531-9175e2bb13ff",
+    "source": "playstore",
+    "quote": "when you need support you get an unhelpful AI bot"
+   }
+  ],
+  "trust_or_safety": [
+   {
+    "id": "rd:1qp8h77",
+    "source": "reddit",
+    "quote": "My suspicious experience with Urban Company (Urban Clap) Laptop Repair in Kolkata."
+   },
+   {
+    "id": "rd:orxo7ow",
+    "source": "reddit",
+    "quote": "I've been using Insta Help regularly for months"
+   },
+   {
+    "id": "ios:14803695293",
+    "source": "appstore",
+    "quote": "Not good company. Better options available in narket than this fraud company"
+   }
+  ],
+  "app_hassle": [
+   {
+    "id": "rd:1t08off",
+    "source": "reddit",
+    "quote": "it always shows **“unavailable / all professionals busy”** for my area"
+   },
+   {
+    "id": "gp:c9ce49e3-c84b-4a3d-a0c3-176c82f9e803",
+    "source": "playstore",
+    "quote": "slots are never available for insta help service"
+   },
+   {
+    "id": "ios:14752637346",
+    "source": "appstore",
+    "quote": "I am a big fan of UC, and always prefer you’ll over any other service provider."
+   }
+  ]
+ },
+ "off_app": [
+  [
+   "local_pro",
+   68
+  ],
+  [
+   "other_platform",
+   61
+  ],
+  [
+   "diy",
+   14
+  ],
+  [
+   "none",
+   10
+  ],
+  [
+   "neighbour_or_family",
+   3
+  ],
+  [
+   "whatsapp_or_society_group",
+   2
+  ]
+ ],
+ "repeat_trigger": [
+  [
+   "recurring_need",
+   98
+  ],
+  [
+   "problem_came_back",
+   48
+  ],
+  [
+   "different_service",
+   13
+  ],
+  [
+   "reminder_or_offer",
+   7
+  ]
+ ],
+ "unmet_clusters": [
+  [
+   "Human, reachable customer support",
+   109
+  ],
+  [
+   "Slot availability and booking",
+   91
+  ],
+  [
+   "Quality and trained professionals",
+   87
+  ],
+  [
+   "Transparent pricing",
+   83
+  ],
+  [
+   "Fair cancellation and rescheduling",
+   31
+  ],
+  [
+   "Reliable, on-time professionals",
+   30
+  ],
+  [
+   "Safety and trust",
+   15
+  ]
+ ],
+ "n_unmet_stated": 528
+}
