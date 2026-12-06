@@ -417,11 +417,24 @@ export default function Home() {
 
             <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-950 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
-                <b>Validation Loop & Error Mitigation:</b> Automated substring verification blocks hallucinated quotes; human audit caught pricing-complaint bleed (<code>seed_12</code>) and verified InstaHelp denominator exclusion (<code>seed_11</code>). Click any row&apos;s <i>Inspect Raw Text</i> button to verify AI output against source text.
+                <b>Validation Loop:</b> (1) automated check that each quote is a verbatim substring of the source; (2) agreement of the AI&apos;s in-scope call against the human-labeled golden records (below). Audit statuses start as Pending_Review and are set by a human. Click any row&apos;s <i>Inspect Raw Text</i> button to verify AI output against source text.
               </div>
               <button onClick={downloadCsv} className="shrink-0 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">
                 Export AI Evidence Log (CSV)
               </button>
+            </div>
+
+
+            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm text-xs">
+              <h3 className="font-semibold text-slate-900 text-sm mb-1">Golden records (human-labeled) vs AI</h3>
+              {(() => {
+                const m = rows.filter((r) => rawDocs.find((d) => d.doc_id === r.doc_id)?.human_labels?.relevant);
+                const ok = m.filter((r) => (rawDocs.find((d) => d.doc_id === r.doc_id)?.human_labels?.relevant === "yes") === r.is_core_r90_in_scope).length;
+                return <p className="text-slate-600 mb-2">{m.length ? `AI in-scope call agrees with human "relevant" label on ${ok}/${m.length} golden records (${Math.round((100 * ok) / m.length)}%).` : "Run AI Extraction to compare against the golden labels."}</p>;
+              })()}
+              <div className="overflow-x-auto"><table className="w-full text-left"><thead className="bg-slate-100 uppercase"><tr><th className="p-2">ID</th><th className="p-2">Human: relevant</th><th className="p-2">Human: barrier</th><th className="p-2">Human: rebook on platform</th><th className="p-2">AI: in scope</th><th className="p-2">AI: theme</th></tr></thead><tbody className="divide-y divide-slate-100">
+                {rawDocs.filter((d) => d.human_labels).map((d) => { const a = rows.find((r) => r.doc_id === d.doc_id); return (<tr key={d.doc_id}><td className="p-2 font-mono">{d.doc_id.slice(0, 14)}</td><td className="p-2">{d.human_labels?.relevant}</td><td className="p-2">{d.human_labels?.barrier_primary}</td><td className="p-2">{d.human_labels?.rebook_platform}</td><td className="p-2">{a ? (a.is_core_r90_in_scope ? "yes" : "no") : "-"}</td><td className="p-2">{a ? a.r90_barrier_theme.replaceAll("_", " ") : "-"}</td></tr>); })}
+              </tbody></table></div>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-x-auto">

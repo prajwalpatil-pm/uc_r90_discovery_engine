@@ -11,7 +11,7 @@ function retrieve(q: string, docs: RawDocument[], rows: AnalyzedRow[], k = 8) {
   const byId = new Map(rows.map((r) => [r.doc_id, r]));
   const items = docs.map((d) => {
     const r = byId.get(d.doc_id);
-    const blob = `${d.text} ${r ? [r.r90_barrier_theme, r.service_category, r.outside_app_substitute, r.cohort_archetype, r.unmet_need, r.why_returned_or_not_in_own_words].join(" ") : ""}`;
+    const blob = `${d.text} ${Object.values(d.human_labels || {}).join(" ")} ${r ? [r.r90_barrier_theme, r.service_category, r.outside_app_substitute, r.cohort_archetype, r.unmet_need, r.why_returned_or_not_in_own_words].join(" ") : ""}`;
     return { d, r, t: tok(blob) };
   });
   const df = new Map<string, number>();
@@ -37,7 +37,9 @@ export async function POST(req: NextRequest) {
 
   const hits = retrieve(question, docs, rows);
   const context = hits
-    .map(({ d, r }) => `[${d.doc_id}] ${d.source}/${d.city_hint || "?"} rating=${d.rating ?? "n/a"}\nTEXT: "${d.text}"` +
+    .map(({ d, r }) => `[${d.doc_id}] ${d.source} rating=${d.rating ?? "n/a"}\nTEXT: "${d.text}"` +
+      (d.human_labels ? `
+HUMAN LABELS: ${JSON.stringify(d.human_labels)}` : "") +
       (r ? `\nAI TAGS: barrier=${r.r90_barrier_theme}; category=${r.service_category}; substitute=${r.outside_app_substitute}; archetype=${r.cohort_archetype}; unmet_need=${r.unmet_need}; solvable_without_pricing=${r.solvable_customer_side_without_pricing}` : ""))
     .join("\n\n");
 

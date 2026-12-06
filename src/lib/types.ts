@@ -11,6 +11,8 @@ export interface RawDocument {
   rating: number | null;
   text: string;
   city_hint?: string;
+  human_labels?: Record<string, string>;
+  holdout?: string;
 }
 
 export interface AnalyzedRow {
