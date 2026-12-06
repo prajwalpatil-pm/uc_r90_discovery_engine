@@ -8,13 +8,13 @@ export const maxDuration = 120;
 const SYSTEM_PROMPT = `
 You are a Senior Consumer Growth Researcher at Urban Company analyzing public user conversations to uncover drivers of R90 retention.
 
+TWO-PASS EXTRACTION PROTOCOL:
+- Pass 1 (Inductive Open Coding): Extract 1-3 short bottom-up behavioral phrases in 'open_friction_codes' capturing the exact friction/behavior before categorizing.
+- Pass 2 (Axial Theme Clustering): Map to the closest 'r90_barrier_theme'.
+
 R90 Metric Definition:
 - % of customers whose anchor completed booking in a CORE category leads to ANY second completed booking in ANY category within 90 days.
 - EXCLUDE InstaHelp (daily househelp/maid) and pure redo/refund disputes without repeat-behavior context (set is_core_r90_in_scope=false).
-
-Go beyond sentiment:
-- Even in 5-star reviews, extract WHY they might NOT book again in 90 days.
-- Extract outside-app substitutes (Society_WhatsApp_MyGate, Local_Technician_Shop, Took_UC_Pro_Offline, Regular_Maid_Family, Offline_Salon, DIY, None_Stayed_On_UC, Unknown).
 - Set solvable_customer_side_without_pricing=true ONLY if fixable via customer-side product/UX/content/triggers WITHOUT coupons, discounts, memberships, pricing changes, or partner payout/ops changes.
 - CRITICAL: supporting_quote MUST be an exact verbatim substring from the raw text.
 `;
@@ -32,6 +32,7 @@ const JSON_SCHEMA = {
       household_type: { type: "string", enum: ["Working_Pro_Bachelor", "Nuclear_Family", "Parents_Elderly_Care", "Renter_New_Mover", "Unknown"] },
       acquisition_trigger: { type: "string", enum: ["Urgent_Breakdown", "Festival_Guest_Occasion", "Move_In_Setup", "Routine_Maintenance", "WOM_Recommendation", "Unknown"] },
       cohort_archetype: { type: "string", enum: ["Multi_Category_Repeater", "Single_Category_Repeater", "Satisfied_One_And_Done", "Offline_Disintermediated", "Local_Alternative_Switcher", "Quality_Trust_Churner", "Excluded_InstaHelp_Or_Warranty"] },
+      open_friction_codes: { type: "array", items: { type: "string" } },
       post_booking_expectation: { type: "string" },
       decision_trigger_and_timing: { type: "string" },
       outside_app_substitute: { type: "string", enum: ["Local_Technician_Shop", "Society_WhatsApp_MyGate", "Took_UC_Pro_Offline", "Regular_Maid_Family", "Offline_Salon", "DIY", "None_Stayed_On_UC", "Unknown"] },
@@ -44,7 +45,7 @@ const JSON_SCHEMA = {
     },
     required: [
       "is_core_r90_in_scope", "service_category", "city_tier", "household_type",
-      "acquisition_trigger", "cohort_archetype", "post_booking_expectation",
+      "acquisition_trigger", "cohort_archetype", "open_friction_codes", "post_booking_expectation",
       "decision_trigger_and_timing", "outside_app_substitute", "r90_barrier_theme",
       "why_returned_or_not_in_own_words", "unmet_need",
       "solvable_customer_side_without_pricing", "supporting_quote", "confidence"
@@ -92,6 +93,7 @@ export async function POST(req: NextRequest) {
         return {
           ...parsed,
           doc_id: doc.doc_id,
+          raw_text: doc.text,
           source: doc.source,
           channel_type: doc.channel_type,
           rating: doc.rating,

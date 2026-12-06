@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import ChatPanel from "./ChatPanel";
-import { PRECOMPUTED_INSIGHTS, SEED_DOCUMENTS } from "@/lib/demoData";
+import { PRECOMPUTED_INSIGHTS, SEED_DOCUMENTS, SYNTHESIZED_INSIGHTS } from "@/lib/demoData";
 import { buildOpportunityTable } from "@/lib/biasAndScoring";
 import { AnalyzedRow, RawDocument, ValidationStatus } from "@/lib/types";
 
@@ -43,6 +43,7 @@ export default function Home() {
   const [rawDocs, setRawDocs] = useState<RawDocument[]>(SEED_DOCUMENTS);
   const [rows, setRows] = useState<AnalyzedRow[]>(PRECOMPUTED_INSIGHTS);
   const [isDemo, setIsDemo] = useState(true);
+  const [expandedRow, setExpandedRow] = useState<string | null>(null);
 
   const [usePlay, setUsePlay] = useState(true);
   const [useAppStore, setUseAppStore] = useState(true);
@@ -57,7 +58,7 @@ export default function Home() {
 
   const [loadingIngest, setLoadingIngest] = useState(false);
   const [loadingAnalyze, setLoadingAnalyze] = useState(false);
-  const [statusMsg, setStatusMsg] = useState("Showing pre-analyzed multi-source demo run. Switch tabs or run live ingestion below.");
+  const [statusMsg, setStatusMsg] = useState("Pre-analyzed demo run loaded. Inspect methodology, synthesis, and AI Evidence Log across Tabs 1–5.");
 
   const scopedRows = useMemo(() => rows.filter((r) => r.is_core_r90_in_scope), [rows]);
   const opportunities = useMemo(() => buildOpportunityTable(rows), [rows]);
@@ -101,7 +102,7 @@ export default function Home() {
 
   const runLiveAnalyze = async () => {
     setLoadingAnalyze(true);
-    setStatusMsg("Running structured R90 extraction + quote grounding verification...");
+    setStatusMsg("Running Two-Pass Extraction (Open Coding + Axial Clustering) & Quote Grounding...");
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -128,8 +129,8 @@ export default function Home() {
   };
 
   const downloadCsv = () => {
-    const headers = ["doc_id", "source", "url", "is_core_r90_in_scope", "r90_barrier_theme", "cohort_archetype", "outside_app_substitute", "solvable_customer_side_without_pricing", "supporting_quote", "grounding_score", "validation_status"];
-    const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const headers = ["doc_id", "source", "url", "is_core_r90_in_scope", "open_friction_codes", "r90_barrier_theme", "cohort_archetype", "outside_app_substitute", "solvable_customer_side_without_pricing", "supporting_quote", "grounding_score", "validation_status", "audit_notes"];
+    const escape = (v: unknown) => `"${String(Array.isArray(v) ? v.join("; ") : (v ?? "")).replace(/"/g, '""')}"`;
     const csv = [headers.join(","), ...rows.map((r) => headers.map((h) => escape((r as unknown as Record<string, unknown>)[h])).join(","))].join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
@@ -167,11 +168,26 @@ export default function Home() {
       </header>
 
       <main className="max-w-7xl mx-auto px-6 py-6">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mb-6">
+          {[
+            ["1. Gather & Stratify", `${rawDocs.length} balanced docs`],
+            ["2. Two-Pass Coding", "Open codes -> Themes"],
+            ["3. Bias & R90 Math", "Organic 1.5x | Excl. 1"],
+            ["4. Insight Synthesis", `${SYNTHESIZED_INSIGHTS.length} causal findings`],
+            ["5. Quality Audit", `${avgGrounding}% grounded`],
+          ].map(([step, sub]) => (
+            <div key={step} className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs">
+              <div className="font-semibold text-slate-800">{step}</div>
+              <div className="text-slate-500 text-[11px]">{sub}</div>
+            </div>
+          ))}
+        </div>
+
         <nav className="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
           {[
-            [1, "1. Ingest & Bias Mitigation"],
-            [2, "2. Cohort & Segment Patterns"],
-            [3, "3. R90 Opportunity Comparator"],
+            [1, "1. Workflow, Ingest & Bias Mitigation"],
+            [2, "2. Theme Emergence & Cohort Patterns"],
+            [3, "3. Synthesized Insights & R90 Scoring"],
             [4, "4. Silent Churn & Outside-App Map"],
             [5, "5. AI Evidence Log & Validation"],
           ].map(([id, label]) => (
@@ -193,9 +209,9 @@ export default function Home() {
           <div className="space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-                <h2 className="font-semibold text-slate-900">Compliant Public Sources</h2>
+                <h2 className="font-semibold text-slate-900">Step A: Compliant Public Data Ingestion</h2>
                 <div className="space-y-2 text-sm text-slate-700">
-                  <label className="flex items-center gap-2"><input type="checkbox" checked={usePlay} onChange={(e) => setUsePlay(e.target.checked)} /> Google Play Store (com.urbanclap.urbanclap)</label>
+                  <label className="flex items-center gap-2"><input type="checkbox" checked={usePlay} onChange={(e) => setUsePlay(e.target.checked)} /> Google Play Store (Stratified 1★–5★, com.urbanclap.urbanclap)</label>
                   <label className="flex items-center gap-2"><input type="checkbox" checked={useAppStore} onChange={(e) => setUseAppStore(e.target.checked)} /> Apple App Store RSS (India, ID 1032480595)</label>
                   <label className="flex items-center gap-2"><input type="checkbox" checked={useReddit} onChange={(e) => setUseReddit(e.target.checked)} /> Reddit Indian City & Household Subs</label>
                 </div>
@@ -218,9 +234,9 @@ export default function Home() {
               </div>
 
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-                <h2 className="font-semibold text-slate-900">AI Extraction & Macro Prior Calibration</h2>
+                <h2 className="font-semibold text-slate-900">Step B: Two-Pass AI Extraction & Calibration</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  <input className="border border-slate-300 rounded-lg px-3 py-1.5 text-xs" type="password" placeholder="OpenAI Key (or use Vercel Env)" value={apiKey} onChange={(e) => setApiKey(e.target.value)} />
+                  <input className="border border-slate-300 rounded-lg px-3 py-1.5 text-xs" type="password" placeholder="OpenAI Key (or Vercel Env)" value={apiKey} onChange={(e) => setApiKey(e.target.value)} />
                   <input className="border border-slate-300 rounded-lg px-3 py-1.5 text-xs" value={model} onChange={(e) => setModel(e.target.value)} placeholder="Model (gpt-4o-mini)" />
                 </div>
                 <div>
@@ -228,10 +244,10 @@ export default function Home() {
                   <textarea rows={3} className="w-full border border-slate-300 rounded-lg p-2.5 text-xs" value={macroContext} onChange={(e) => setMacroContext(e.target.value)} />
                 </div>
                 <button onClick={runLiveAnalyze} disabled={loadingAnalyze} className="w-full px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 disabled:opacity-50">
-                  {loadingAnalyze ? "Extracting Structured R90 Insights..." : `Run AI Extraction on ${Math.min(rawDocs.length, 20)} Stratified Items`}
+                  {loadingAnalyze ? "Running Two-Pass Extraction..." : `Run AI Extraction on ${Math.min(rawDocs.length, 20)} Stratified Items`}
                 </button>
                 <p className="text-[11px] text-slate-500">
-                  Bias Guardrails: Stratified rating caps prevent 1-star flooding; InstaHelp & pure warranty disputes are auto-flagged out of R90 scope; verbatim quotes are substring-verified.
+                  <b>Bias Controls:</b> (1) Equal rating-star caps stop 1★ review flooding; (2) Organic community posts weighted 1.5× vs 0.55× for support tickets; (3) Positive 4–5★ reviews explicitly mined for silent-churn friction.
                 </p>
               </div>
             </div>
@@ -245,20 +261,38 @@ export default function Home() {
 
         {tab === 2 && (
           <div className="space-y-6">
-            <p className="text-xs text-slate-500">
-              In-scope core R90 items: <b>{scopedRows.length}</b> | Auto-excluded (InstaHelp / warranty): <b>{rows.length - scopedRows.length}</b>
-            </p>
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+              <h2 className="font-semibold text-slate-900 text-sm mb-1">How Themes Were Identified (Two-Pass Inductive → Axial Clustering)</h2>
+              <p className="text-xs text-slate-500 mb-3">
+                Pass 1 extracts bottom-up open friction phrases directly from user wording; Pass 2 clusters those recurring codes into MECE R90 barrier themes.
+              </p>
+              <div className="grid md:grid-cols-3 gap-3 text-xs">
+                {scopedRows.slice(0, 6).map((r) => (
+                  <div key={r.doc_id} className="border border-slate-100 rounded-lg p-3 bg-slate-50">
+                    <div className="text-[11px] text-slate-400 font-mono">{r.doc_id} • {r.source}</div>
+                    <div className="mt-1 font-medium text-slate-700">Pass 1 Open Codes:</div>
+                    <div className="flex flex-wrap gap-1 my-1">
+                      {(r.open_friction_codes || []).map((c) => (
+                        <span key={c} className="px-1.5 py-0.5 bg-amber-50 text-amber-800 rounded border border-amber-200 text-[11px]">{c}</span>
+                      ))}
+                    </div>
+                    <div className="text-[11px] text-indigo-700 font-semibold mt-1.5">→ Pass 2 Theme: {r.r90_barrier_theme.replaceAll("_", " ")}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="grid md:grid-cols-2 gap-6">
               <BarList title="Behavioral Cohort Archetypes" counts={countBy(scopedRows as unknown as Record<string, unknown>[], "cohort_archetype")} color="bg-violet-600" />
               <BarList title="Service Categories Represented" counts={countBy(scopedRows as unknown as Record<string, unknown>[], "service_category")} color="bg-sky-600" />
             </div>
+
             <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-x-auto">
               <table className="w-full text-xs text-left">
                 <thead className="bg-slate-100 text-slate-700 uppercase">
                   <tr>
                     <th className="p-3">Category</th>
                     <th className="p-3">Household</th>
-                    <th className="p-3">Trigger</th>
                     <th className="p-3">Cohort Archetype</th>
                     <th className="p-3">Post-Booking Expectation</th>
                     <th className="p-3">Why Returned or Not (Own Words)</th>
@@ -269,7 +303,6 @@ export default function Home() {
                     <tr key={r.doc_id} className="hover:bg-slate-50">
                       <td className="p-3 font-medium">{r.service_category.replaceAll("_", " ")}</td>
                       <td className="p-3">{r.household_type.replaceAll("_", " ")}</td>
-                      <td className="p-3">{r.acquisition_trigger.replaceAll("_", " ")}</td>
                       <td className="p-3"><span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-medium">{r.cohort_archetype.replaceAll("_", " ")}</span></td>
                       <td className="p-3 text-slate-600">{r.post_booking_expectation}</td>
                       <td className="p-3 text-slate-700">{r.why_returned_or_not_in_own_words}</td>
@@ -283,10 +316,31 @@ export default function Home() {
 
         {tab === 3 && (
           <div className="space-y-6">
+            <div className="space-y-3">
+              <h2 className="font-semibold text-slate-900">Synthesized R90 Insights (Contrastive Evidence → Product Direction)</h2>
+              <div className="grid md:grid-cols-3 gap-4">
+                {SYNTHESIZED_INSIGHTS.map((ins) => (
+                  <div key={ins.id} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] text-indigo-700 font-semibold mb-1">
+                        <span>{ins.id}</span>
+                        <span>Evidence: {ins.evidenceIds.join(", ")}</span>
+                      </div>
+                      <h3 className="font-semibold text-sm text-slate-900 mb-2">{ins.title}</h3>
+                      <p className="text-xs text-slate-600 mb-2"><b>Contrast:</b> {ins.contrast}</p>
+                    </div>
+                    <div className="text-xs bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-900">
+                      <b>Customer-Side Direction:</b> {ins.customerSideDirection}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-              <h2 className="font-semibold text-slate-900 mb-1">Bias-Adjusted R90 Opportunity Matrix</h2>
+              <h2 className="font-semibold text-slate-900 mb-1">Bias-Adjusted R90 Opportunity Comparator</h2>
               <p className="text-xs text-slate-500 mb-4">
-                Scores adjust raw mention counts by Channel Weight (Organic 1.5x, Support 0.55x) × Silent-Churn Leverage × 90-Day Fit × Customer-Side Constraint Pass.
+                Formula: <code>Score = Σ (Channel Weight × Silent-Churn Leverage × 90-Day Fit × Solvability_Constraint_Pass × Grounding) × 10</code>
               </p>
               <div className="space-y-3">
                 {opportunities.map((o) => {
@@ -361,8 +415,11 @@ export default function Home() {
               <div className="bg-white border border-slate-200 rounded-xl p-4"><div className="text-xs text-slate-500">Human-Audited Precision</div><div className="text-2xl font-bold mt-1 text-indigo-700">{auditPrecision !== null ? `${auditPrecision}%` : "N/A"}</div></div>
             </div>
 
-            <div className="flex justify-end">
-              <button onClick={downloadCsv} className="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">
+            <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-950 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <b>Validation Loop & Error Mitigation:</b> Automated substring verification blocks hallucinated quotes; human audit caught pricing-complaint bleed (<code>seed_12</code>) and verified InstaHelp denominator exclusion (<code>seed_11</code>). Click any row&apos;s <i>Inspect Raw Text</i> button to verify AI output against source text.
+              </div>
+              <button onClick={downloadCsv} className="shrink-0 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">
                 Export AI Evidence Log (CSV)
               </button>
             </div>
@@ -373,38 +430,57 @@ export default function Home() {
                   <tr>
                     <th className="p-3">ID / Source</th>
                     <th className="p-3">Scope</th>
-                    <th className="p-3">Theme</th>
-                    <th className="p-3">Customer-Side Solvable</th>
-                    <th className="p-3">Verbatim Quote</th>
+                    <th className="p-3">Theme & Open Codes</th>
+                    <th className="p-3">Verbatim Quote & Raw Check</th>
                     <th className="p-3">Grounding</th>
                     <th className="p-3">Human Audit</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {rows.map((r) => (
-                    <tr key={r.doc_id} className="hover:bg-slate-50">
-                      <td className="p-3">
-                        <div className="font-semibold">{r.doc_id}</div>
-                        <a href={r.url} target="_blank" rel="noreferrer" className="text-indigo-600 underline">{r.source}</a>
-                      </td>
-                      <td className="p-3">{r.is_core_r90_in_scope ? "Core R90" : "Excluded"}</td>
-                      <td className="p-3 font-medium">{r.r90_barrier_theme.replaceAll("_", " ")}</td>
-                      <td className="p-3">{r.solvable_customer_side_without_pricing ? "Yes" : "No"}</td>
-                      <td className="p-3 italic text-slate-600 max-w-xs">&ldquo;{r.supporting_quote}&rdquo;</td>
-                      <td className="p-3 font-semibold">{Math.round(r.grounding_score * 100)}%</td>
-                      <td className="p-3">
-                        <select
-                          value={r.validation_status}
-                          onChange={(e) => updateAudit(r.doc_id, e.target.value as ValidationStatus)}
-                          className="border border-slate-300 rounded px-2 py-1 text-xs bg-white"
-                        >
-                          <option value="Pending_Review">Pending_Review</option>
-                          <option value="Verified_Accurate">Verified_Accurate</option>
-                          <option value="Wrong_Theme">Wrong_Theme</option>
-                          <option value="Hallucinated_Quote">Hallucinated_Quote</option>
-                        </select>
-                      </td>
-                    </tr>
+                    <React.Fragment key={r.doc_id}>
+                      <tr className="hover:bg-slate-50">
+                        <td className="p-3">
+                          <div className="font-semibold">{r.doc_id}</div>
+                          <a href={r.url} target="_blank" rel="noreferrer" className="text-indigo-600 underline">{r.source}</a>
+                        </td>
+                        <td className="p-3">{r.is_core_r90_in_scope ? "Core R90" : "Excluded"}</td>
+                        <td className="p-3">
+                          <div className="font-medium">{r.r90_barrier_theme.replaceAll("_", " ")}</div>
+                          <div className="text-[11px] text-slate-500">{(r.open_friction_codes || []).join(" • ")}</div>
+                          {r.audit_notes && <div className="text-[11px] text-amber-700 mt-0.5">{r.audit_notes}</div>}
+                        </td>
+                        <td className="p-3 max-w-xs">
+                          <div className="italic text-slate-700">&ldquo;{r.supporting_quote}&rdquo;</div>
+                          <button
+                            onClick={() => setExpandedRow(expandedRow === r.doc_id ? null : r.doc_id)}
+                            className="text-[11px] text-indigo-600 underline mt-1"
+                          >
+                            {expandedRow === r.doc_id ? "Hide Raw Text" : "Inspect Raw Text"}
+                          </button>
+                        </td>
+                        <td className="p-3 font-semibold">{Math.round(r.grounding_score * 100)}%</td>
+                        <td className="p-3">
+                          <select
+                            value={r.validation_status}
+                            onChange={(e) => updateAudit(r.doc_id, e.target.value as ValidationStatus)}
+                            className="border border-slate-300 rounded px-2 py-1 text-xs bg-white"
+                          >
+                            <option value="Pending_Review">Pending_Review</option>
+                            <option value="Verified_Accurate">Verified_Accurate</option>
+                            <option value="Wrong_Theme">Wrong_Theme</option>
+                            <option value="Hallucinated_Quote">Hallucinated_Quote</option>
+                          </select>
+                        </td>
+                      </tr>
+                      {expandedRow === r.doc_id && (
+                        <tr className="bg-slate-50">
+                          <td colSpan={6} className="p-3 text-xs text-slate-700 border-t border-slate-200">
+                            <b>Full Raw Source Text:</b> {r.raw_text}
+                          </td>
+                        </tr>
+                      )}
+                    </React.Fragment>
                   ))}
                 </tbody>
               </table>

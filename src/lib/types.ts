@@ -15,12 +15,14 @@ export interface RawDocument {
 
 export interface AnalyzedRow {
   doc_id: string;
+  raw_text: string;
   is_core_r90_in_scope: boolean;
   service_category: string;
   city_tier: string;
   household_type: string;
   acquisition_trigger: string;
   cohort_archetype: string;
+  open_friction_codes: string[];
   post_booking_expectation: string;
   decision_trigger_and_timing: string;
   outside_app_substitute: string;
@@ -37,6 +39,7 @@ export interface AnalyzedRow {
   timestamp: string;
   grounding_score: number;
   validation_status: ValidationStatus;
+  audit_notes?: string;
 }
 
 export interface OpportunityRow {
