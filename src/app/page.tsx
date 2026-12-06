@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import stats from "@/data/stats.json";
+import EvidenceLog from "./EvidenceLog";
 
 type Msg = { role: "user" | "assistant"; content: string; sources?: string[] };
 type Row = Record<string, string>;
@@ -335,10 +336,10 @@ function Collect({ onLabelled }: { onLabelled: (rows: Row[]) => void }) {
 
 /* ---------- shell ---------- */
 export default function Home() {
-  const [tab, setTab] = useState<1 | 2 | 3>(1);
+  const [tab, setTab] = useState<1 | 2 | 3 | 4>(1);
   const [extra, setExtra] = useState<Row[]>([]);
   const chat = useChat(extra);
-  const tabs: [1 | 2 | 3, string][] = [[1, "Ask"], [2, "Analysis"], [3, "Collect at scale"]];
+  const tabs: [1 | 2 | 3 | 4, string][] = [[1, "Ask"], [2, "Analysis"], [3, "Collect at scale"], [4, "Evidence Log"]];
   return (
     <div className="min-h-screen">
       <nav className="sticky top-0 z-10 border-b border-[var(--line)] bg-[var(--bg)]/90 backdrop-blur">
@@ -352,6 +353,7 @@ export default function Home() {
       </nav>
       {tab === 1 && <ChatHome chat={chat} />}
       {tab === 2 && <Analysis />}
+      {tab === 4 && <EvidenceLog />}
       {tab === 3 && <Collect onLabelled={(r) => setExtra((e) => [...e, ...r])} />}
       {tab !== 1 && <ChatBubble chat={chat} />}
     </div>
